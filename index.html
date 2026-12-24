@@ -1,0 +1,672 @@
+<!DOCTYPE html><html lang="pt-BR" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gabriel Soluções — Reparos, Elétrica, Hidráulica e Celulares</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'primary': '#F59E0B',
+        'on-primary': '#14171A',
+        'primary-container': '#472A00',
+        'on-primary-container': '#FFDDB8',
+        'secondary': '#EA580C',
+        'on-secondary': '#14171A',
+        'secondary-container': '#5A1C00',
+        'on-secondary-container': '#FFDBCE',
+        'surface': '#14171A',
+        'on-surface': '#EFF1F5',
+        'surface-container-low': '#191C1F',
+        'surface-container': '#1E2328',
+        'surface-container-high': '#262C33',
+        'on-surface-variant': '#C5C6CA',
+        'outline': '#44474A',
+        'outline-variant': '#2E3134',
+        'success': '#22C55E',
+        'on-success': '#052E16',
+        'error': '#FF5449',
+        'on-error': '#410002',
+      },
+      borderRadius: {
+        'sm': '4px',
+        'DEFAULT': '6px',
+        'md': '10px',
+        'lg': '12px',
+        'full': '9999px',
+      },
+      spacing: {
+        'gutter-xs': '4px',
+        'gutter-sm': '8px',
+        'gutter-md': '16px',
+        'gutter-lg': '24px',
+        'gutter-xl': '32px',
+        'section': '40px',
+        'page-margin': '16px',
+      },
+      fontFamily: {
+        'display': ['"Albert Sans"', 'sans-serif'],
+        'headline': ['"Albert Sans"', 'sans-serif'],
+        'title': ['"Albert Sans"', 'sans-serif'],
+        'body': ['"Commissioner"', 'sans-serif'],
+        'label': ['"Albert Sans"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['40px', { lineHeight: '44px', letterSpacing: '-0.5px', fontWeight: '800' }],
+        'display-lg-mobile': ['30px', { lineHeight: '34px', letterSpacing: '-0.4px', fontWeight: '800' }],
+        'headline-lg': ['28px', { lineHeight: '34px', letterSpacing: '-0.3px', fontWeight: '700' }],
+        'headline-md': ['20px', { lineHeight: '26px', letterSpacing: '-0.2px', fontWeight: '700' }],
+        'title-md': ['17px', { lineHeight: '22px', letterSpacing: '0px', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '24px', letterSpacing: '0px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '21px', letterSpacing: '0px', fontWeight: '400' }],
+        'label-lg': ['15px', { lineHeight: '20px', letterSpacing: '0.2px', fontWeight: '700' }],
+        'label-sm': ['12px', { lineHeight: '16px', letterSpacing: '0.4px', fontWeight: '600' }],
+      },
+      transitionDuration: {
+        'state-change': '100ms',
+        'surface-enter': '200ms',
+      },
+      transitionDelay: {
+        'state-change': '0ms',
+        'surface-enter': '0ms',
+      },
+      transitionTimingFunction: {
+        'state-change': 'ease-out',
+        'surface-enter': 'cubic-bezier(0.2, 0, 0, 1)',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@600;700;800&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Spline+Sans+Mono:wght@600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined, .material-symbols-rounded, .material-symbols-sharp, .material-icons {
+      display: inline-block;
+      width: 1em;
+      height: 1em;
+      line-height: 1 !important;
+      box-sizing: content-box;
+      overflow: hidden;
+      white-space: nowrap;
+      direction: ltr;
+      vertical-align: middle;
+    }
+    [hidden] { display: none !important; }
+  </style>
+</head>
+<body class="bg-surface text-on-surface font-body antialiased min-h-[884px]" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <div class="max-w-md mx-auto min-h-[884px] flex flex-col" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+    <!-- Top Utility Bar -->
+    <header class="px-page-margin pt-gutter-md pb-gutter-sm flex items-center justify-between border-b border-outline-variant">
+      <div class="flex items-center gap-gutter-sm">
+        <div class="w-9 h-9 rounded bg-primary text-on-primary flex items-center justify-center shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">handyman</span>
+        </div>
+        <div class="flex flex-col">
+          <span data-design-text-token="title-md" class="font-title text-title-md text-on-surface leading-none">Gabriel Soluções</span>
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Serviços &amp; Reparos</span>
+        </div>
+      </div>
+
+      <!-- COMPONENT: badge-status -->
+      <span data-component-id="badge-status" data-component-type="badge" data-component-variant="status" role="status" class="inline-flex items-center gap-gutter-xs px-2.5 py-1 rounded-full bg-primary-container text-on-primary-container border border-primary/40">
+        <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">bolt</span>
+        <span data-design-text-token="label-sm" class="font-label text-label-sm">Atendimento local</span>
+      </span>
+    </header>
+
+    <main class="flex-1 px-page-margin pt-gutter-lg pb-gutter-lg flex flex-col gap-section">
+
+      <!-- 1. HERO / CABEÇALHO -->
+      <section aria-labelledby="hero-title" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-sm">
+          <div class="inline-flex items-center gap-gutter-xs self-start px-2.5 py-1 rounded bg-surface-container border border-outline-variant">
+            <span class="material-symbols-outlined text-[14px] text-primary" aria-hidden="true">near_me</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Atendimento rápido e local</span>
+          </div>
+
+          <h1 id="hero-title" data-component-id="typography-display" data-component-type="typography" data-component-variant="display" data-design-text-token="display-lg-mobile" class="font-display text-display-lg-mobile text-on-surface text-balance">Gabriel Soluções: vários serviços em um só contato.</h1>
+
+          <p data-component-id="typography-body" data-component-type="typography" data-component-variant="body" data-design-text-token="body-lg" class="font-body text-body-lg text-on-surface-variant text-pretty">Hidráulica, elétrica, manutenção de celulares e reparos do dia a dia resolvidos com agilidade, capricho e orçamento claro antes de começar.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-sm pt-gutter-xs">
+          <!-- COMPONENT: button-with-icon -->
+          <a href="#triagem" data-wa-action="default" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+            <span data-design-text-token="label-lg">Chamar no WhatsApp</span>
+          </a>
+
+          <!-- COMPONENT: button-secondary -->
+          <a href="#servicos" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3 rounded bg-surface-container-high text-on-surface border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">build_circle</span>
+            <span data-design-text-token="label-lg">Ver serviços</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 2. SERVIÇOS EM DESTAQUE -->
+      <section id="servicos" aria-labelledby="servicos-title" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="servicos-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Serviços em destaque</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Escolha o que você precisa resolver hoje.</p>
+        </div>
+
+        <div class="grid grid-cols-1 gap-gutter-sm">
+          <!-- Card Hidráulica -->
+          <!-- COMPONENT: card-elevated -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">plumbing</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Hidráulica</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Vazamentos e instalações</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Troca de torneiras, reparo de descarga, sifão, registros, chuveiro e pequenos vazamentos.</p>
+            </div>
+          </article>
+
+          <!-- Card Elétrica -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">electrical_services</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Elétrica</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Pontos, carga e segurança</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Tomadas, interruptores, disjuntores, instalação de luminárias, ventiladores e chuveiro elétrico.</p>
+            </div>
+          </article>
+
+          <!-- Card Manutenção de Celulares -->
+          <article data-component-id="card-elevated" data-component-type="card" data-component-variant="elevated" class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-sm">
+            <header class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-surface-container-high border border-outline-variant flex items-center justify-center text-primary shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">smartphone</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Manutenção de Celulares</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Tela, bateria e conector</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Troca de tela e bateria, reparo de conector de carga, limpeza técnica de alto-falante e película.</p>
+            </div>
+          </article>
+
+          <!-- Card Outros reparos e serviços sob consulta -->
+          <!-- COMPONENT: card-action -->
+          <article data-component-id="card-action" data-component-type="card" data-component-variant="action" class="bg-surface-container border border-secondary/50 rounded-md p-gutter-md flex flex-col gap-gutter-md">
+            <header class="flex items-center gap-gutter-sm">
+              <div class="w-10 h-10 rounded bg-secondary-container text-on-secondary-container flex items-center justify-center shrink-0">
+                <span class="material-symbols-outlined text-[22px]" aria-hidden="true">construction</span>
+              </div>
+              <div>
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Outros reparos e serviços sob consulta</h3>
+                <p data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container">Portfólio flexível</p>
+              </div>
+            </header>
+            <div>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Precisa instalar suporte de TV, ajustar fechadura, montar algo ou resolver outro reparo? Mande uma foto no WhatsApp para avaliar.</p>
+            </div>
+            <footer>
+              <a href="#triagem" data-wa-action="outros" class="inline-flex items-center gap-gutter-xs font-label text-label-lg text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary rounded">
+                <span data-design-text-token="label-lg">Consultar outro serviço</span>
+                <span class="material-symbols-outlined text-[18px]" aria-hidden="true">arrow_forward</span>
+              </a>
+            </footer>
+          </article>
+        </div>
+      </section>
+
+      <!-- 3. PROSPECÇÃO E CONVERSÃO RÁPIDA: COMO FUNCIONA + TRIAGEM -->
+      <section id="triagem" aria-labelledby="como-funciona-title" class="flex flex-col gap-gutter-lg">
+        <div class="flex flex-col gap-gutter-md">
+          <div class="flex flex-col gap-gutter-xs">
+            <h2 id="como-funciona-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Como funciona</h2>
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Atendimento direto em 3 passos simples.</p>
+          </div>
+
+          <ol class="grid grid-cols-1 gap-gutter-sm">
+            <li class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <!-- COMPONENT: badge-numeric -->
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary-container text-primary border border-primary/40 font-label text-label-sm tabular-nums shrink-0 mt-0.5">
+                <span data-design-text-token="label-sm">1</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Chame no WhatsApp</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Use o formulário abaixo ou o botão direto para iniciar a conversa.</p>
+              </div>
+            </li>
+
+            <li class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary-container text-primary border border-primary/40 font-label text-label-sm tabular-nums shrink-0 mt-0.5">
+                <span data-design-text-token="label-sm">2</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Envie foto ou relato</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Com uma foto rápida ou vídeo curto, a Gabriel Soluções já estima o material e o valor.</p>
+              </div>
+            </li>
+
+            <li class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex items-start gap-gutter-sm">
+              <span data-component-id="badge-numeric" data-component-type="badge" data-component-variant="numeric" role="status" class="inline-flex items-center justify-center w-7 h-7 rounded bg-primary-container text-primary border border-primary/40 font-label text-label-sm tabular-nums shrink-0 mt-0.5">
+                <span data-design-text-token="label-sm">3</span>
+              </span>
+              <div class="flex flex-col gap-gutter-xs">
+                <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Agende na rota do dia</h3>
+                <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Horário combinado conforme disponibilidade e proximidade do seu bairro.</p>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+        <!-- Formulário para WhatsApp -->
+        <div class="bg-surface-container border border-outline rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center justify-between gap-gutter-sm">
+            <div class="flex items-center gap-gutter-sm">
+              <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">edit_note</span>
+              <h3 data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Formulário para WhatsApp</h3>
+            </div>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-primary-container bg-primary-container px-2 py-0.5 rounded">Mensagem pronta</span>
+          </div>
+
+          <form id="triage-form" class="flex flex-col gap-gutter-md" novalidate>
+            <!-- Nome -->
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">1. Seu nome (opcional)</span>
+              <input id="triage-nome" type="text" placeholder="Ex.: Carlos, Ana..." class="w-full rounded bg-surface-container-low border border-outline text-on-surface placeholder-on-surface-variant/60 px-3 py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+            </label>
+
+            <!-- Categoria -->
+            <fieldset class="flex flex-col gap-gutter-xs">
+              <legend data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mb-1">2. Tipo de serviço</legend>
+              <div class="grid grid-cols-2 gap-gutter-xs" role="radiogroup" aria-label="Tipo de serviço">
+                <button type="button" data-triage-group="categoria" data-triage-value="Hidráulica" aria-pressed="true" class="triage-chip px-3 py-2.5 rounded border border-primary bg-primary-container text-on-primary-container font-label text-label-sm text-left flex items-center gap-gutter-xs transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">plumbing</span>
+                  <span>Hidráulica</span>
+                </button>
+                <button type="button" data-triage-group="categoria" data-triage-value="Elétrica" aria-pressed="false" class="triage-chip px-3 py-2.5 rounded border border-outline bg-surface-container-low text-on-surface font-label text-label-sm text-left flex items-center gap-gutter-xs transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">electrical_services</span>
+                  <span>Elétrica</span>
+                </button>
+                <button type="button" data-triage-group="categoria" data-triage-value="Manutenção de Celular" aria-pressed="false" class="triage-chip px-3 py-2.5 rounded border border-outline bg-surface-container-low text-on-surface font-label text-label-sm text-left flex items-center gap-gutter-xs transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">smartphone</span>
+                  <span>Celular</span>
+                </button>
+                <button type="button" data-triage-group="categoria" data-triage-value="Outro reparo sob consulta" aria-pressed="false" class="triage-chip px-3 py-2.5 rounded border border-outline bg-surface-container-low text-on-surface font-label text-label-sm text-left flex items-center gap-gutter-xs transition-colors duration-state-change">
+                  <span class="material-symbols-outlined text-[16px]" aria-hidden="true">construction</span>
+                  <span>Outros</span>
+                </button>
+              </div>
+            </fieldset>
+
+            <!-- Bairro -->
+            <!-- COMPONENT: input-field-icon -->
+            <label data-component-id="input-field-icon" data-component-type="input-field" data-component-variant="with-icon" class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">3. Seu bairro ou região</span>
+              <div class="relative flex items-center">
+                <span aria-hidden="true" class="material-symbols-outlined text-[20px] text-primary absolute left-3 pointer-events-none">location_on</span>
+                <input id="triage-bairro" type="text" placeholder="Ex.: Centro, Vila Nova..." class="w-full rounded bg-surface-container-low border border-outline text-on-surface placeholder-on-surface-variant/60 pl-10 pr-3 py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none">
+              </div>
+            </label>
+
+            <!-- Urgência -->
+            <fieldset class="flex flex-col gap-gutter-xs">
+              <legend data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant mb-1">4. Urgência</legend>
+              <div class="grid grid-cols-3 gap-gutter-xs" role="radiogroup" aria-label="Urgência">
+                <button type="button" data-triage-group="urgencia" data-triage-value="Urgente (hoje)" aria-pressed="true" class="triage-chip px-2 py-2 rounded border border-secondary bg-secondary-container text-on-secondary-container font-label text-label-sm text-center transition-colors duration-state-change">
+                  Hoje
+                </button>
+                <button type="button" data-triage-group="urgencia" data-triage-value="Esta semana" aria-pressed="false" class="triage-chip px-2 py-2 rounded border border-outline bg-surface-container-low text-on-surface font-label text-label-sm text-center transition-colors duration-state-change">
+                  Esta semana
+                </button>
+                <button type="button" data-triage-group="urgencia" data-triage-value="Orçamento sem pressa" aria-pressed="false" class="triage-chip px-2 py-2 rounded border border-outline bg-surface-container-low text-on-surface font-label text-label-sm text-center transition-colors duration-state-change">
+                  Sem pressa
+                </button>
+              </div>
+            </fieldset>
+
+            <!-- Relato do problema -->
+            <label class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">5. O que precisa resolver? (opcional)</span>
+              <textarea id="triage-descricao" rows="2" placeholder="Ex.: torneira pingando, tomada sem energia, tela trincada..." class="w-full rounded bg-surface-container-low border border-outline text-on-surface placeholder-on-surface-variant/60 px-3 py-2.5 font-body text-body-md focus:border-primary focus:ring-1 focus:ring-primary focus:outline-none"></textarea>
+            </label>
+
+            <!-- Prévia da mensagem -->
+            <div class="rounded bg-surface-container-low border border-outline-variant p-3 flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface-variant">Prévia da mensagem para o WhatsApp:</span>
+              <p id="triage-preview" data-design-text-token="body-md" class="font-body text-body-md text-on-surface text-pretty"></p>
+            </div>
+
+            <!-- Botão Enviar Triagem -->
+            <button type="submit" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-lg py-3.5 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]">
+              <span class="material-symbols-outlined text-[20px]" aria-hidden="true">send</span>
+              <span data-design-text-token="label-lg">Enviar para o WhatsApp</span>
+            </button>
+          </form>
+        </div>
+      </section>
+
+      <!-- 4. FIDELIZAÇÃO E RECORRÊNCIA -->
+      <section id="fidelizacao" aria-labelledby="fidelizacao-title" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Programa de Indicação e Fidelização</span>
+          <h2 id="fidelizacao-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Cliente da Casa &amp; Manutenção Preventiva</h2>
+        </div>
+
+        <div class="bg-surface-container border border-outline-variant rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-start justify-between gap-gutter-sm">
+            <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Evite dor de cabeça com revisões rápidas periódicas. Quem já atendeu com a Gabriel Soluções tem prioridade nos retornos.</p>
+            <span class="material-symbols-outlined text-[24px] text-primary shrink-0" aria-hidden="true">verified_user</span>
+          </div>
+
+          <ul class="flex flex-col gap-gutter-sm">
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">check_box</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Revisão de tomadas, disjuntores e aperto de conexões</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">check_box</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Checagem de registros, sifões e vedações hidráulicas</span>
+            </li>
+            <li class="flex items-start gap-gutter-sm">
+              <span class="material-symbols-outlined text-[18px] text-primary shrink-0 mt-0.5" aria-hidden="true">check_box</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Limpeza preventiva de conectores e saúde de bateria</span>
+            </li>
+          </ul>
+
+          <div class="rounded bg-secondary-container/70 border border-secondary/40 p-3 flex items-start gap-gutter-sm">
+            <span class="material-symbols-outlined text-[20px] text-on-secondary-container shrink-0 mt-0.5" aria-hidden="true">bookmark_added</span>
+            <div class="flex flex-col gap-gutter-xs">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-secondary-container">Salve o contato da Gabriel Soluções</span>
+              <p data-design-text-token="body-md" class="font-body text-body-md text-on-secondary-container">Clientes com o contato salvo e histórico de atendimento têm encaixe prioritário na rota do dia.</p>
+            </div>
+          </div>
+
+          <a href="#triagem" data-wa-action="preventiva" data-component-id="button-secondary" data-component-type="button" data-component-variant="secondary" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-surface-container-high text-on-surface border border-outline font-label text-label-lg transition-colors duration-state-change ease-state-change hover:border-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[18px] text-primary" aria-hidden="true">event_repeat</span>
+            <span data-design-text-token="label-lg">Agendar revisão preventiva</span>
+          </a>
+        </div>
+      </section>
+
+      <!-- 5. REDE DE INDICAÇÃO -->
+      <section aria-labelledby="indicacao-title" class="flex flex-col gap-gutter-md">
+        <div class="bg-surface-container border border-primary/50 rounded-md p-gutter-md flex flex-col gap-gutter-md">
+          <div class="flex items-center gap-gutter-sm">
+            <div class="w-10 h-10 rounded bg-primary-container text-primary flex items-center justify-center shrink-0">
+              <span class="material-symbols-outlined text-[22px]" aria-hidden="true">group_add</span>
+            </div>
+            <div>
+              <h2 id="indicacao-title" data-design-text-token="title-md" class="font-title text-title-md text-on-surface">Indicou, ganhou prioridade ou condição especial</h2>
+              <p data-design-text-token="label-sm" class="font-label text-label-sm text-primary">Rede de indicação local</p>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 gap-gutter-xs">
+            <div class="rounded bg-surface-container-low border border-outline-variant p-2.5 flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">01</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Envie o contato para um vizinho, amigo ou grupo</span>
+            </div>
+            <div class="rounded bg-surface-container-low border border-outline-variant p-2.5 flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">02</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">A pessoa avisa no WhatsApp que veio por você</span>
+            </div>
+            <div class="rounded bg-surface-container-low border border-outline-variant p-2.5 flex items-center gap-gutter-sm">
+              <span data-design-text-token="label-sm" class="font-label text-label-sm text-primary tabular-nums">03</span>
+              <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface">Os dois ganham prioridade na rota ou condição especial</span>
+            </div>
+          </div>
+
+          <button type="button" id="btn-indicar" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="w-full inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-surface-container-high text-on-surface border border-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-primary-container hover:text-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">share</span>
+            <span data-design-text-token="label-lg">Indicar a Gabriel Soluções para um vizinho ou amigo</span>
+          </button>
+        </div>
+      </section>
+
+      <!-- 6. PROVA SOCIAL E CONFIANÇA -->
+      <section aria-labelledby="confianca-title" class="flex flex-col gap-gutter-md">
+        <div class="flex flex-col gap-gutter-xs">
+          <h2 id="confianca-title" data-design-text-token="headline-md" class="font-headline text-headline-md text-on-surface">Confiança e transparência</h2>
+          <p data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Sem surpresas na hora de pagar.</p>
+        </div>
+
+        <!-- Selos de transparência -->
+        <div class="grid grid-cols-2 gap-gutter-sm">
+          <div class="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">receipt_long</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Orçamento claro</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Valor explicado antes de iniciar</span>
+          </div>
+          <div class="bg-surface-container border border-outline-variant rounded-md p-3 flex flex-col gap-gutter-xs">
+            <span class="material-symbols-outlined text-[20px] text-primary" aria-hidden="true">handshake</span>
+            <span data-design-text-token="label-sm" class="font-label text-label-sm text-on-surface">Tudo combinado</span>
+            <span data-design-text-token="body-md" class="font-body text-body-md text-on-surface-variant">Prazo e serviço alinhados antes</span>
+          </div>
+      </section>
+
+    </main>
+
+    <!-- 7. RODAPÉ FIXO / STICKY NO MOBILE -->
+    <footer class="sticky bottom-0 inset-x-0 z-50 bg-surface-container-low border-t border-outline">
+      <div class="max-w-md mx-auto px-page-margin py-3 flex items-center gap-gutter-sm">
+        <a href="#triagem" data-wa-action="default" data-component-id="button-with-icon" data-component-type="button" data-component-variant="with-icon" class="flex-1 inline-flex items-center justify-center gap-gutter-sm px-gutter-md py-3 rounded bg-primary text-on-primary font-label text-label-lg transition-colors duration-state-change ease-state-change hover:bg-on-primary-container focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary active:scale-[0.98]">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">chat</span>
+          <span data-design-text-token="label-lg">Chamar no WhatsApp</span>
+        </a>
+
+        <!-- COMPONENT: button-icon -->
+        <button id="btn-copy-link" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Copiar ou compartilhar link da página" class="inline-flex items-center justify-center gap-gutter-xs px-3 h-12 rounded bg-surface-container-high text-on-surface border border-outline font-label text-label-sm transition-colors duration-state-change ease-state-change hover:border-primary hover:text-primary focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-primary shrink-0">
+          <span class="material-symbols-outlined text-[20px]" aria-hidden="true">link</span>
+          <span id="copy-link-label">Copiar link</span>
+        </button>
+      </div>
+    </footer>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // CONFIGURAÇÃO CENTRALIZADA — Diego: preencha os dados reais do Gabriel
+    // =========================================================================
+    const APP_CONFIG = {
+      // Número do WhatsApp com DDI + DDD, apenas dígitos (ex: "5511999999999").
+      whatsappNumber: "555184466678",
+
+      // URL pública da página após publicação (se vazio, usa o endereço atual).
+      pageUrl: "",
+
+      // Nome do prestador
+      providerName: "Gabriel Soluções",
+
+      // Mensagem padrão do CTA principal
+      defaultMessage: "Olá, Gabriel Soluções! Vi sua página e gostaria de solicitar um orçamento.",
+
+      // Mensagem para consulta de outros reparos
+      otherServicesMessage: "Olá, Gabriel Soluções! Tenho um reparo diferente para consultar disponibilidade.",
+
+      // Mensagem para agendamento de revisão preventiva (Cliente da Casa)
+      preventivaMessage: "Olá, Gabriel Soluções! Quero agendar uma revisão preventiva (Cliente da Casa).",
+
+      // Prefixo da mensagem de indicação para vizinho/amigo
+      referralMessagePrefix: "Oi! Quero te indicar a Gabriel Soluções para hidráulica, elétrica, manutenção de celulares e reparos gerais. Atendimento rápido e orçamento claro:"
+    };
+
+    function getShareUrl() {
+      if (APP_CONFIG.pageUrl && APP_CONFIG.pageUrl.trim() !== "") {
+        return APP_CONFIG.pageUrl.trim();
+      }
+      try {
+        return window.location.href;
+      } catch (e) {
+        return "";
+      }
+    }
+
+    function buildWhatsAppLink(message) {
+      const cleanNumber = (APP_CONFIG.whatsappNumber || "").replace(/\D/g, "");
+      const encodedText = encodeURIComponent(message);
+      if (cleanNumber) {
+        return `https://wa.me/${cleanNumber}?text=${encodedText}`;
+      }
+      return `https://wa.me/?text=${encodedText}`;
+    }
+
+    // Estado da triagem rápida
+    const triageState = {
+      categoria: "Hidráulica",
+      urgencia: "Urgente (hoje)"
+    };
+
+    const nomeInput = document.getElementById("triage-nome");
+    const bairroInput = document.getElementById("triage-bairro");
+    const descricaoInput = document.getElementById("triage-descricao");
+    const previewEl = document.getElementById("triage-preview");
+    const triageForm = document.getElementById("triage-form");
+
+    function buildTriageMessage() {
+      const nome = nomeInput && nomeInput.value.trim()
+        ? ` Aqui é ${nomeInput.value.trim()}.`
+        : "";
+      const bairro = bairroInput && bairroInput.value.trim()
+        ? bairroInput.value.trim()
+        : "(informar bairro)";
+      const descricao = descricaoInput && descricaoInput.value.trim()
+        ? ` Problema: ${descricaoInput.value.trim()}.`
+        : "";
+      return `Olá, ${APP_CONFIG.providerName}!${nome} Preciso de atendimento em *${triageState.categoria}*. Bairro: *${bairro}*. Urgência: *${triageState.urgencia}*.${descricao} Posso enviar foto do problema?`;
+    }
+
+    function updateTriagePreview() {
+      if (previewEl) {
+        previewEl.textContent = buildTriageMessage();
+      }
+    }
+
+    // Seleção dos chips de triagem
+    document.querySelectorAll(".triage-chip").forEach((btn) => {
+      btn.addEventListener("click", () => {
+        const group = btn.getAttribute("data-triage-group");
+        const value = btn.getAttribute("data-triage-value");
+        if (!group || !value) return;
+
+        triageState[group] = value;
+
+        document.querySelectorAll(`.triage-chip[data-triage-group="${group}"]`).forEach((sibling) => {
+          const isSelected = sibling === btn;
+          sibling.setAttribute("aria-pressed", isSelected ? "true" : "false");
+
+          if (group === "urgencia") {
+            sibling.classList.toggle("border-secondary", isSelected);
+            sibling.classList.toggle("bg-secondary-container", isSelected);
+            sibling.classList.toggle("text-on-secondary-container", isSelected);
+          } else {
+            sibling.classList.toggle("border-primary", isSelected);
+            sibling.classList.toggle("bg-primary-container", isSelected);
+            sibling.classList.toggle("text-on-primary-container", isSelected);
+          }
+
+          sibling.classList.toggle("border-outline", !isSelected);
+          sibling.classList.toggle("bg-surface-container-low", !isSelected);
+          sibling.classList.toggle("text-on-surface", !isSelected);
+        });
+
+        updateTriagePreview();
+      });
+    });
+
+    [nomeInput, bairroInput, descricaoInput].forEach((input) => {
+      if (input) {
+        input.addEventListener("input", updateTriagePreview);
+      }
+    });
+
+    if (triageForm) {
+      triageForm.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const url = buildWhatsAppLink(buildTriageMessage());
+        window.open(url, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    // Atualiza links diretos de WhatsApp (Hero, Outros serviços, Preventiva, Rodapé)
+    document.querySelectorAll("[data-wa-action]").forEach((el) => {
+      const action = el.getAttribute("data-wa-action");
+      let msg = APP_CONFIG.defaultMessage;
+      if (action === "outros") {
+        msg = APP_CONFIG.otherServicesMessage;
+      } else if (action === "preventiva") {
+        msg = APP_CONFIG.preventivaMessage;
+      }
+      el.setAttribute("href", buildWhatsAppLink(msg));
+      el.setAttribute("target", "_blank");
+      el.setAttribute("rel", "noopener noreferrer");
+    });
+
+    // Botão de indicação no WhatsApp
+    const btnIndicar = document.getElementById("btn-indicar");
+    if (btnIndicar) {
+      btnIndicar.addEventListener("click", () => {
+        const shareUrl = getShareUrl();
+        const message = shareUrl
+          ? `${APP_CONFIG.referralMessagePrefix} ${shareUrl}`
+          : APP_CONFIG.referralMessagePrefix;
+        const waShareUrl = `https://wa.me/?text=${encodeURIComponent(message)}`;
+        window.open(waShareUrl, "_blank", "noopener,noreferrer");
+      });
+    }
+
+    // Botão de copiar / compartilhar link no rodapé fixo
+    const btnCopyLink = document.getElementById("btn-copy-link");
+    const copyLinkLabel = document.getElementById("copy-link-label");
+    if (btnCopyLink && copyLinkLabel) {
+      btnCopyLink.addEventListener("click", async () => {
+        const urlToShare = getShareUrl();
+        try {
+          if (navigator.share) {
+            await navigator.share({
+              title: `${APP_CONFIG.providerName} — Serviços e Reparos`,
+              text: "Salve o contato da Gabriel Soluções para hidráulica, elétrica, celulares e reparos.",
+              url: urlToShare
+            });
+            return;
+          }
+          if (navigator.clipboard && urlToShare) {
+            await navigator.clipboard.writeText(urlToShare);
+          }
+        } catch (err) {
+          // Fallback silencioso em ambiente restrito
+        }
+        const originalText = copyLinkLabel.textContent;
+        copyLinkLabel.textContent = "Copiado!";
+        setTimeout(() => {
+          copyLinkLabel.textContent = originalText;
+        }, 2000);
+      });
+    }
+
+    // Inicializa prévia da triagem
+    updateTriagePreview();
+  </script>
+
+
+</body></html>
